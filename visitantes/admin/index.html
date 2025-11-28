@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Cadastro de Visitantes</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Painel Administrativo</h1>
+            <p>Trombetas & Festas 2025 - Cadastro de Visitantes</p>
+        </div>
+
+        <!-- Estatísticas Principais -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total-acessos">0</div>
+                <div class="stat-label">Total de Acessos</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-value" id="total-cadastros">0</div>
+                <div class="stat-label">Total de Cadastros</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-value" id="aceitam-visita">0</div>
+                <div class="stat-label">Aceitam Visita</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-value" id="nao-aceitam-visita">0</div>
+                <div class="stat-label">Não Aceitam Visita</div>
+            </div>
+        </div>
+
+        <!-- Estatísticas por Polo -->
+        <div class="section-card">
+            <h2>Estatísticas por Polo</h2>
+            <div id="stats-polo"></div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="section-card">
+            <h2>Visitantes Cadastrados</h2>
+            
+            <div class="filter-bar">
+                <select id="filter-polo" onchange="loadVisitors()">
+                    <option value="">Todos os Polos</option>
+                    <option value="bela-aurora">Bela Aurora</option>
+                    <option value="vale-esperanca">Vale Esperança</option>
+                    <option value="vista-mar">Vista Mar</option>
+                </select>
+
+                <select id="filter-igreja" onchange="loadVisitors()">
+                    <option value="">Todas as Igrejas</option>
+                </select>
+
+                <select id="filter-visita" onchange="loadVisitors()">
+                    <option value="">Todos</option>
+                    <option value="1">Aceitam Visita</option>
+                    <option value="0">Não Aceitam Visita</option>
+                </select>
+
+                <button class="btn-submit" onclick="exportVisitors()">Exportar para Excel</button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Cidade/Estado</th>
+                            <th>Polo</th>
+                            <th>Igreja</th>
+                            <th>Aceita Visita</th>
+                            <th>Data Cadastro</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitors-table">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 30px;">
+                                Carregando dados...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Visitantes Recentes -->
+        <div class="section-card">
+            <h2>Últimos 20 Cadastros</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Polo/Igreja</th>
+                            <th>Aceita Visita</th>
+                            <th>Data/Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-visitors">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 30px;">
+                                Carregando dados...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
